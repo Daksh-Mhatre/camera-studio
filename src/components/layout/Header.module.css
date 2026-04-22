@@ -1,0 +1,128 @@
+.header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 0;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ── Logo ────────────────────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 18px;
+  flex-shrink: 0;
+  text-decoration: none;
+  user-select: none;
+}
+
+.logoMark {
+  font-size: 19px;
+  color: var(--accent);
+  line-height: 1;
+  filter: drop-shadow(0 1px 3px var(--accent-glow));
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: 1;
+}
+
+.tab {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  transition: all var(--duration-fast);
+  letter-spacing: 0.01em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-panel);
+}
+
+.tab.activeTab {
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  font-weight: 600;
+}
+
+/* ── HUD controls ────────────────────────────────────────────────────── */
+.hudControls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.hudBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  line-height: 1;
+}
+
+.hudBtn:hover {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+
+.hudBtn.hudActive {
+  background: var(--accent-glow);
+  color: var(--accent-dark);
+  border-color: var(--border-accent);
+}
+
+.sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border-light);
+  margin: 0 4px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  .header    { padding: 0 10px; }
+  .logoText  { display: none; }
+  .logo      { margin-right: 10px; }
+  .tab       { padding: 5px 8px; font-size: 11.5px; }
+  .hudBtn    { width: 27px; height: 27px; font-size: 12px; }
+}
+
+@media (max-width: 420px) {
+  .hudControls .hudBtn:nth-child(n+4) { display: none; }
+}

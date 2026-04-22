@@ -1,0 +1,226 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+/* ── Record row ──────────────────────────────────────────────────────── */
+.recordRow {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.recordBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 28px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-medium);
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-out);
+}
+
+.recordBtn:hover {
+  border-color: var(--red);
+  background: rgba(224,82,82,0.05);
+  box-shadow: 0 0 0 4px var(--red-glow);
+}
+
+.recordDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+.recordLabel {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--red);
+}
+
+/* ── Active recording controls ───────────────────────────────────────── */
+.activeControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(224,82,82,0.08);
+  border: 1.5px solid rgba(224,82,82,0.3);
+  border-radius: var(--radius-full);
+  padding: 7px 14px;
+}
+
+.timerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: recPulse 1.1s ease infinite;
+  flex-shrink: 0;
+}
+
+@keyframes recPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+.timerText {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  min-width: 52px;
+}
+
+.pauseBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.pauseBtn:hover { border-color: var(--border-strong); background: var(--bg-panel); }
+
+.stopBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(224,82,82,0.4);
+  background: rgba(224,82,82,0.07);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast);
+}
+
+.stopBtn:hover {
+  background: rgba(224,82,82,0.15);
+  border-color: var(--red);
+}
+
+.stopSquare {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--red);
+}
+
+/* ── Options ─────────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.optionCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.optLabel {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select {
+  width: 100%;
+  appearance: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 7px 28px 7px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--duration-fast);
+}
+
+.select:disabled { opacity: 0.4; cursor: not-allowed; }
+.select:focus { outline: none; border-color: var(--accent); }
+.select:hover:not(:disabled) { border-color: var(--border-strong); }
+
+.arrow {
+  position: absolute;
+  right: 9px;
+  font-size: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* ── Toggle ──────────────────────────────────────────────────────────── */
+.toggleBtn {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--border-medium);
+  border: none;
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-out);
+  flex-shrink: 0;
+}
+
+.toggleBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.toggleBtn.toggleOn { background: var(--accent); }
+
+.toggleThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.toggleBtn.toggleOn .toggleThumb { transform: translateX(16px); }
+
+/* ── Note ────────────────────────────────────────────────────────────── */
+.recordingNote {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.03em;
+}

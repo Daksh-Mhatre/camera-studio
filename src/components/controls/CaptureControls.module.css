@@ -1,0 +1,214 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+/* ── Main capture row ────────────────────────────────────────────────── */
+.captureRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.captureBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: transform 100ms var(--ease-out);
+}
+
+.captureBtn:active:not(:disabled) { transform: scale(0.9); }
+.captureBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.captureRing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2.5px solid var(--accent);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+  box-shadow: 0 0 0 0 var(--accent-glow);
+}
+
+.captureBtn:hover:not(:disabled) .captureRing {
+  border-color: var(--accent-dark);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.captureInner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.captureBtn:hover:not(:disabled) .captureInner {
+  background: var(--accent-dark);
+}
+
+.captureBtn.capturing .captureInner {
+  border-radius: 8px;
+  transform: scale(0.68);
+  background: var(--red);
+}
+
+/* ── Burst button ────────────────────────────────────────────────────── */
+.burstBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  transition: all var(--duration-fast);
+  cursor: pointer;
+}
+
+.burstBtn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.burstIcon {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.btnLabel {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ── Option rows ─────────────────────────────────────────────────────── */
+.optionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.optLabel {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* ── Timer ───────────────────────────────────────────────────────────── */
+.timerBtns {
+  display: flex;
+  gap: 3px;
+}
+
+.timerBtn {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  transition: all var(--duration-fast);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.timerBtn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+.timerBtn.active { background: var(--accent); border-color: var(--accent); color: white; font-weight: 600; }
+
+/* ── Toggle switch ───────────────────────────────────────────────────── */
+.toggleBtn {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--border-medium);
+  border: none;
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-out);
+  flex-shrink: 0;
+}
+
+.toggleBtn.toggleOn { background: var(--accent); }
+
+.toggleThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.toggleBtn.toggleOn .toggleThumb { transform: translateX(16px); }
+
+/* ── Format select ───────────────────────────────────────────────────── */
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select {
+  appearance: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 4px 24px 4px 8px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--duration-fast);
+}
+
+.select:focus { outline: none; border-color: var(--accent); }
+.select:hover { border-color: var(--border-strong); }
+
+.arrow {
+  position: absolute;
+  right: 7px;
+  font-size: 9px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* ── Timer hint ──────────────────────────────────────────────────────── */
+.timerHint {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}

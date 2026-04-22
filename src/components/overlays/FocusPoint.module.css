@@ -1,0 +1,76 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+}
+
+.overlay.clickable {
+  cursor: crosshair;
+}
+
+.indicator {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+}
+
+.square {
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid rgba(255,255,255,0.8);
+  border-radius: 2px;
+}
+
+/* Corner brackets */
+.cornerTL,
+.cornerTR,
+.cornerBL,
+.cornerBR {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+}
+
+.cornerTL {
+  top: 0; left: 0;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+}
+.cornerTR {
+  top: 0; right: 0;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+}
+.cornerBL {
+  bottom: 0; left: 0;
+  border-bottom: 2px solid #fff;
+  border-left: 2px solid #fff;
+}
+.cornerBR {
+  bottom: 0; right: 0;
+  border-bottom: 2px solid #fff;
+  border-right: 2px solid #fff;
+}
+
+.animating .square {
+  animation: focusAnim 0.5s ease forwards;
+}
+
+.locked .square {
+  border-color: rgba(90, 184, 122, 0.9);
+}
+
+.locked .cornerTL,
+.locked .cornerTR,
+.locked .cornerBL,
+.locked .cornerBR {
+  border-color: rgba(90, 184, 122, 0.9);
+}
+
+@keyframes focusAnim {
+  0% { transform: scale(1.3); opacity: 0.5; }
+  60% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,81 @@
+:root {
+  /* ── Core palette ────────────────────────────────────────────────────── */
+  --bg-base:     #F3F1EE;
+  --bg-surface:  #FAFAF8;
+  --bg-elevated: #FFFFFF;
+  --bg-panel:    #EEECE8;
+  --bg-dark:     #141414;
+  --bg-dark-surface:  #222222;
+  --bg-dark-elevated: #2E2E2E;
+
+  /* ── Text ────────────────────────────────────────────────────────────── */
+  --text-primary:   #1A1816;
+  --text-secondary: #6B6560;
+  --text-muted:     #9E9890;
+  --text-inverse:   #F3F1EE;
+  --text-accent:    #A8723E;
+
+  /* ── Accent — warm copper ────────────────────────────────────────────── */
+  --accent:       #C4895A;
+  --accent-light: #D9A87A;
+  --accent-dark:  #9E6A3A;
+  --accent-glow:  rgba(196, 137, 90, 0.15);
+
+  /* ── Status ──────────────────────────────────────────────────────────── */
+  --red:       #E05252;
+  --red-glow:  rgba(224, 82, 82, 0.25);
+  --green:     #52A870;
+  --blue:      #5285C4;
+  --yellow:    #C49E52;
+  --orange:    #C47A52;
+
+  /* ── Borders ─────────────────────────────────────────────────────────── */
+  --border-light:  rgba(0,0,0,0.06);
+  --border-medium: rgba(0,0,0,0.11);
+  --border-strong: rgba(0,0,0,0.20);
+  --border-accent: rgba(196,137,90,0.35);
+
+  /* ── Shadows ─────────────────────────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+  --shadow-xl: 0 16px 56px rgba(0,0,0,0.20);
+
+  /* ── Typography ──────────────────────────────────────────────────────── */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+
+  /* ── Radii ───────────────────────────────────────────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── Spacing ─────────────────────────────────────────────────────────── */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* ── Transitions ─────────────────────────────────────────────────────── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 350ms;
+
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  --header-height:    52px;
+  --statusbar-height: 30px;
+  --controls-width:   300px;
+}

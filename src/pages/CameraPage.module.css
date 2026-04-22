@@ -1,0 +1,134 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Camera viewport */
+.viewport {
+  flex: 1;
+  position: relative;
+  background: #0a0a0a;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Capture flash - opacity controlled via JS inline style */
+.flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Error state */
+.errorState {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  background: #0d0d0d;
+  z-index: 5;
+  animation: fadeIn 0.3s ease;
+}
+
+.errorIcon {
+  font-size: 48px;
+  color: rgba(255,255,255,0.15);
+}
+
+.errorTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.02em;
+}
+
+.errorMsg {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.retryBtn {
+  margin-top: 8px;
+  padding: 8px 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  letter-spacing: 0.04em;
+}
+
+.retryBtn:hover {
+  background: rgba(255,255,255,0.14);
+  color: white;
+}
+
+.importHint {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.04em;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* Loading state */
+.loadingState {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #0d0d0d;
+  z-index: 5;
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(255,255,255,0.1);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .main {
+    flex-direction: column;
+  }
+}

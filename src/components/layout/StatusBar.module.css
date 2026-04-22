@@ -1,0 +1,90 @@
+.bar {
+  height: var(--statusbar-height);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  background: var(--bg-base);
+  border-top: 1px solid var(--border-light);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* ── Status indicator ────────────────────────────────────────────────── */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background var(--duration-base), box-shadow var(--duration-base);
+}
+
+.dotIdle  { background: var(--border-strong); }
+.dotReady { background: var(--green); box-shadow: 0 0 5px rgba(82,168,112,0.5); }
+.dotError { background: var(--red); }
+
+.statusText {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+/* ── Device metadata ─────────────────────────────────────────────────── */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.metaItem {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+/* ── Keyboard shortcuts legend ───────────────────────────────────────── */
+.shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 900px) { .shortcuts { display: none; } }
+@media (max-width: 600px) { .meta { display: none; } }

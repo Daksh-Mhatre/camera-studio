@@ -1,0 +1,133 @@
+.bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 80%, transparent 100%);
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Restore pointer events for interactive children */
+.bar > * { pointer-events: all; }
+
+/* ── Main capture button ─────────────────────────────────────────────── */
+.captureBtn {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: transform 100ms var(--ease-out);
+}
+
+.captureBtn:active:not(:disabled) { transform: scale(0.88); }
+.captureBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.captureOuter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.88);
+  transition: border-color 120ms, box-shadow 120ms;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.captureBtn:hover:not(:disabled) .captureOuter {
+  border-color: white;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.captureInner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: white;
+  transition: all 140ms var(--ease-out);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.captureBtn.capturing .captureInner {
+  border-radius: 10px;
+  transform: scale(0.62);
+  background: var(--red);
+}
+
+.timerBadge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background: var(--accent);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 2px 6px;
+  letter-spacing: 0.04em;
+  border: 1.5px solid rgba(0,0,0,0.3);
+}
+
+/* ── Quick action buttons ────────────────────────────────────────────── */
+.quickBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 11px;
+  border-radius: 11px;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  min-width: 56px;
+  transition: all 140ms ease;
+}
+
+.quickBtn:hover {
+  background: rgba(0,0,0,0.6);
+  border-color: rgba(255,255,255,0.22);
+}
+
+.quickBtn.active {
+  background: rgba(196,137,90,0.3);
+  border-color: rgba(196,137,90,0.55);
+}
+
+.quickBtn.danger {
+  background: rgba(224,82,82,0.3);
+  border-color: rgba(224,82,82,0.55);
+}
+
+.icon {
+  font-size: 16px;
+  line-height: 1;
+  color: white;
+}
+
+.label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  white-space: nowrap;
+}
+
+.quickBtn.active .label,
+.quickBtn.danger .label { color: rgba(255,255,255,0.92); }
+
+.spacer {
+  min-width: 56px;
+  pointer-events: none;
+}

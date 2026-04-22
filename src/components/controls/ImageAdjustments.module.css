@@ -1,0 +1,130 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 10px 0 8px;
+}
+
+/* ── Preset strip ────────────────────────────────────────────────────── */
+.presetScroll {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  margin-bottom: 4px;
+}
+.presetScroll::-webkit-scrollbar { display: none; }
+
+.presetChip {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 9px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-surface);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast);
+  cursor: pointer;
+  min-width: 54px;
+  text-align: center;
+}
+
+.presetChip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.presetChip.activePreset {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.presetIcon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* ── Reset button ────────────────────────────────────────────────────── */
+.resetRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dirtyLabel {
+  font-size: 10px;
+  color: var(--accent-dark);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.resetBtn {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  transition: all var(--duration-fast);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.resetBtn:hover {
+  color: var(--red);
+  border-color: var(--red);
+  background: rgba(224,82,82,0.05);
+}
+
+/* ── Sections ────────────────────────────────────────────────────────── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 12px 0;
+}
+
+.sectionTitle {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 0;
+}
+
+/* ── Info note ───────────────────────────────────────────────────────── */
+.note {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  background: var(--bg-panel);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  border: 1px solid var(--border-light);
+  margin-top: 4px;
+}
+
+.noteIcon {
+  font-size: 11px;
+  margin-right: 4px;
+}

@@ -1,0 +1,77 @@
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.slider.disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+  text-align: right;
+  white-space: nowrap;
+  min-width: 44px;
+}
+
+/* ── Track wrapper ───────────────────────────────────────────────────── */
+.trackWrap {
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.trackWrap input[type="range"] {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+/* Filled accent region for center-zero sliders */
+.centerFill {
+  position: absolute;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.7;
+  border-radius: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Center tick mark */
+.centerMark {
+  position: absolute;
+  width: 1.5px;
+  height: 9px;
+  background: var(--text-muted);
+  opacity: 0.5;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 1px;
+}

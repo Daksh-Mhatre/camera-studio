@@ -1,0 +1,66 @@
+.container {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  animation: toastIn 0.22s var(--ease-out) both;
+  box-shadow: var(--shadow-lg);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+.success {
+  background: rgba(16, 16, 16, 0.88);
+  border: 1px solid rgba(82,168,112,0.35);
+  color: rgba(255,255,255,0.92);
+}
+
+.error {
+  background: rgba(16, 16, 16, 0.88);
+  border: 1px solid rgba(224,82,82,0.35);
+  color: rgba(255,255,255,0.92);
+}
+
+.info {
+  background: rgba(16, 16, 16, 0.88);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.88);
+}
+
+.icon {
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.success .icon { color: var(--green); }
+.error .icon   { color: var(--red);   }
+.info .icon    { color: rgba(255,255,255,0.5); }
+
+.message {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
